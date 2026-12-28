@@ -6,7 +6,7 @@ pipeline {
             steps { bat 'docker build -t fraud-api:%BUILD_NUMBER% .' }
         }
         stage('Test') {
-            steps { bat 'docker run --rm fraud-api:%BUILD_NUMBER% python -c "import app; assert app.health()['status'] == 'ok'"' }
+            steps { bat '''docker run --rm fraud-api:%BUILD_NUMBER% python -c "import app; assert app.health()['status'] == 'ok'"''' }
         }
         stage('Deploy') {
             steps {
